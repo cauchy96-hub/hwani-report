@@ -20,7 +20,8 @@
   .student-top { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
   .status-line { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #1e40af; margin-top: 8px; }
   .row-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
-  .row-top { display: grid; grid-template-columns: 52px 82px 1fr 104px; gap: 6px; margin-bottom: 6px; }
+  .row-top { display: grid; grid-template-columns: 46px 1fr 94px auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+  .btn-del { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
   .btn-bar { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
   button { border: none; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .btn-primary { background: #1e3a8a; color: #fff; flex: 1; padding: 12px 16px; font-size: 14px; }
@@ -307,19 +308,19 @@ function buildRowInputs() {
     const u = r.understanding || '';
     div.innerHTML = `
       <div class="row-top">
-        <input value="${r.num || ''}" placeholder="회차" oninput="updateRow(${i},'num',this.value)">
-        <input value="${r.date || ''}" placeholder="날짜" oninput="updateRow(${i},'date',this.value)">
-        <input value="${r.topic || ''}" placeholder="수업 내용" oninput="updateRow(${i},'topic',this.value)">
-        <select onchange="updateRow(${i},'understanding',this.value)">
-          <option value="" ${u===''?'selected':''}>이해도 -</option>
+        <input value="${r.num || ''}" placeholder="회차" oninput="updateRow(${i},'num',this.value)" style="text-align:center;">
+        <input value="${r.date || ''}" placeholder="날짜 (예: 11/27)" oninput="updateRow(${i},'date',this.value)">
+        <select onchange="updateRow(${i},'understanding',this.value)" style="padding:9px 6px;">
+          <option value="" ${u===''?'selected':''}>이해도</option>
           <option value="○ 이해" ${u==='○ 이해'?'selected':''}>○ 이해</option>
           <option value="△ 보완" ${u==='△ 보완'?'selected':''}>△ 보완</option>
           <option value="✕ 복습" ${u==='✕ 복습'?'selected':''}>✕ 복습</option>
         </select>
+        <button type="button" class="btn-secondary btn-del" onclick="removeRow(${i})">삭제</button>
       </div>
-      <div style="display:flex; gap:8px;">
-        <input value="${r.desc}" placeholder="부모님용 쉬운 한 줄 설명 (선택)" oninput="updateRow(${i},'desc',this.value)">
-        <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:12px;" onclick="removeRow(${i})">삭제</button>
+      <div style="display:grid; gap:6px;">
+        <input value="${r.topic || ''}" placeholder="수업 내용 · 단원명" oninput="updateRow(${i},'topic',this.value)">
+        <input value="${r.desc || ''}" placeholder="부모님용 쉬운 한 줄 설명 (선택)" oninput="updateRow(${i},'desc',this.value)">
       </div>
     `;
     c.appendChild(div);
