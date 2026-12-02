@@ -20,7 +20,7 @@
   .student-top { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
   .status-line { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #1e40af; margin-top: 8px; }
   .row-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
-  .row-top { display: grid; grid-template-columns: 56px 90px 1fr; gap: 8px; margin-bottom: 6px; }
+  .row-top { display: grid; grid-template-columns: 52px 82px 1fr 104px; gap: 6px; margin-bottom: 6px; }
   .btn-bar { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
   button { border: none; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .btn-primary { background: #1e3a8a; color: #fff; flex: 1; padding: 12px 16px; font-size: 14px; }
@@ -175,14 +175,14 @@ function defaultSample() {
     unit: "함수 & 유리식",
     comment: "• 이번 8회차에서는 함수의 핵심 개념(합성·역함수·일대일 대응)을 집중적으로 다뤘습니다.\n• 다음 회차부터는 다음 단원 진도와 함께 오답 복습을 병행할 예정입니다.",
     rows: [
-      { num: '1', date: '10/27', topic: '함수 풀이 · 합성', desc: '합성함수의 기본 원리 이해 및 문제 적용' },
-      { num: '2', date: '10/29', topic: '함수 풀이 · 합성', desc: '합성함수 조건 해석 및 유형별 풀이 연습' },
-      { num: '3', date: '11/03', topic: '함수 합성 연습', desc: '다양한 합성함수 문제 반복 숙달' },
-      { num: '4', date: '11/05', topic: '역함수 대칭성', desc: 'y = x 대칭 성질을 활용한 역함수 그래프 해석' },
-      { num: '5', date: '11/12', topic: '일대일 대응', desc: '일대일 대응의 조건과 구간별 판별 연습' },
-      { num: '6', date: '11/17', topic: '일대일 함수 · 상수함수', desc: '함수의 종류 구분 및 개수 세기 유형 정리' },
-      { num: '7', date: '11/19', topic: '항등함수 이용 함숫값 찾기', desc: '항등함수 조건을 이용한 미지수·함숫값 추론' },
-      { num: '8', date: '11/24', topic: '부분분수 분자 변수 없애기', desc: '유리식 변형 및 부분분수 소거 패턴 익히기' }
+      { num: '1', date: '10/27', topic: '함수 풀이 · 합성', understanding: '○ 이해', desc: '합성함수의 기본 원리 이해 및 문제 적용' },
+      { num: '2', date: '10/29', topic: '함수 풀이 · 합성', understanding: '○ 이해', desc: '합성함수 조건 해석 및 유형별 풀이 연습' },
+      { num: '3', date: '11/03', topic: '함수 합성 연습', understanding: '○ 이해', desc: '다양한 합성함수 문제 반복 숙달' },
+      { num: '4', date: '11/05', topic: '역함수 대칭성', understanding: '△ 보완', desc: 'y = x 대칭 성질을 활용한 역함수 그래프 해석' },
+      { num: '5', date: '11/12', topic: '일대일 대응', understanding: '○ 이해', desc: '일대일 대응의 조건과 구간별 판별 연습' },
+      { num: '6', date: '11/17', topic: '일대일 함수 · 상수함수', understanding: '○ 이해', desc: '함수의 종류 구분 및 개수 세기 유형 정리' },
+      { num: '7', date: '11/19', topic: '항등함수 이용 함숫값 찾기', understanding: '△ 보완', desc: '항등함수 조건을 이용한 미지수·함숫값 추론' },
+      { num: '8', date: '11/24', topic: '부분분수 분자 변수 없애기', understanding: '○ 이해', desc: '유리식 변형 및 부분분수 소거 패턴 익히기' }
     ]
   };
 }
@@ -261,7 +261,7 @@ function addStudent() {
     period: "",
     unit: "",
     comment: "• 오늘 수업도 성실하게 잘 참여했습니다.",
-    rows: [{ num: "1", date: "", topic: "", desc: "" }]
+    rows: [{ num: "1", date: "", topic: "", understanding: "○ 이해", desc: "" }]
   });
   db.activeId = id;
   persistDB("새 학생 추가됨 ✓");
@@ -304,11 +304,18 @@ function buildRowInputs() {
   s.rows.forEach((r, i) => {
     const div = document.createElement('div');
     div.className = 'row-item';
+    const u = r.understanding || '';
     div.innerHTML = `
       <div class="row-top">
-        <input value="${r.num}" placeholder="회차" oninput="updateRow(${i},'num',this.value)">
-        <input value="${r.date}" placeholder="날짜" oninput="updateRow(${i},'date',this.value)">
-        <input value="${r.topic}" placeholder="수업 내용 (키워드)" oninput="updateRow(${i},'topic',this.value)">
+        <input value="${r.num || ''}" placeholder="회차" oninput="updateRow(${i},'num',this.value)">
+        <input value="${r.date || ''}" placeholder="날짜" oninput="updateRow(${i},'date',this.value)">
+        <input value="${r.topic || ''}" placeholder="수업 내용" oninput="updateRow(${i},'topic',this.value)">
+        <select onchange="updateRow(${i},'understanding',this.value)">
+          <option value="" ${u===''?'selected':''}>이해도 -</option>
+          <option value="○ 이해" ${u==='○ 이해'?'selected':''}>○ 이해</option>
+          <option value="△ 보완" ${u==='△ 보완'?'selected':''}>△ 보완</option>
+          <option value="✕ 복습" ${u==='✕ 복습'?'selected':''}>✕ 복습</option>
+        </select>
       </div>
       <div style="display:flex; gap:8px;">
         <input value="${r.desc}" placeholder="부모님용 쉬운 한 줄 설명 (선택)" oninput="updateRow(${i},'desc',this.value)">
@@ -327,7 +334,7 @@ function updateRow(idx, key, val) {
 
 function addRow() {
   const s = currentStudent();
-  s.rows.push({ num: String(s.rows.length + 1), date: '', topic: '', desc: '' });
+  s.rows.push({ num: String(s.rows.length + 1), date: '', topic: '', understanding: '○ 이해', desc: '' });
   persistDB();
   buildRowInputs();
   render();
@@ -427,8 +434,9 @@ function render() {
   ctx.fillStyle = '#1E40AF';
   ctx.font = '700 19px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
   ctx.fillText('회차', 90, y0+30);
-  ctx.fillText('수업일', 175, y0+30);
-  ctx.fillText('수업 내용 및 핵심 포인트', 310, y0+30);
+  ctx.fillText('수업일', 170, y0+30);
+  ctx.fillText('수업 내용 · 비고', 285, y0+30);
+  ctx.fillText('이해도', 745, y0+30);
 
   s.rows.forEach((r, i) => {
     const ry = y0 + 54 + i * rowH;
@@ -451,16 +459,40 @@ function render() {
 
     ctx.fillStyle = '#334155';
     ctx.font = '500 20px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    ctx.fillText(r.date, 175, ry + 46);
+    ctx.fillText(r.date || '', 170, ry + 46);
 
     ctx.fillStyle = '#0F172A';
     ctx.font = '700 20px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    ctx.fillText(r.topic, 310, r.desc ? ry + 33 : ry + 46);
+    ctx.fillText(r.topic || '', 285, r.desc ? ry + 33 : ry + 46);
 
     if (r.desc) {
       ctx.fillStyle = '#64748B';
       ctx.font = '400 17px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      ctx.fillText(r.desc, 310, ry + 62);
+      ctx.fillText(r.desc, 285, ry + 62);
+    }
+
+    const u = r.understanding || '';
+    if (u) {
+      let bg = '#DCFCE7', fg = '#166534';
+      if (u.includes('△') || u.includes('보완')) { bg = '#FEF3C7'; fg = '#92400E'; }
+      else if (u.includes('✕') || u.includes('복습')) { bg = '#FEE2E2'; fg = '#991B1B'; }
+      ctx.font = '700 17px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      const pw = Math.max(88, ctx.measureText(u).width + 28);
+      const px = 772 - pw / 2;
+      const py = ry + 23;
+      ctx.fillStyle = bg;
+      roundRect(ctx, px, py, pw, 34, 17);
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.fillText(u, 772, py + 23);
+      ctx.textAlign = 'left';
+    } else {
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '500 18px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('—', 772, ry + 46);
+      ctx.textAlign = 'left';
     }
 
     ctx.strokeStyle = '#E2E8F0';
